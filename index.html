@@ -1,0 +1,56 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Frame 14</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="preview" aria-label="Frame 14 设计预览">
+    <img src="frame-14.svg" alt="Frame 14">
+    <div class="thinking-selected-zoom" aria-hidden="true"><img src="frame-14.svg" alt=""></div>
+    <div class="side-option-shrink left" aria-hidden="true"><img src="frame-14.svg" alt=""></div>
+    <div class="side-option-shrink right" aria-hidden="true"><img src="frame-14.svg" alt=""></div>
+    <section class="carousel" aria-label="食物水平轮播">
+      <div class="carousel-row top">
+        <div class="strip"><img src="frame-14.svg" alt=""></div>
+        <div class="strip" aria-hidden="true"><img src="frame-14.svg" alt=""></div>
+      </div>
+      <div class="carousel-row bottom">
+        <div class="strip"><img src="frame-14.svg" alt=""></div>
+        <div class="strip" aria-hidden="true"><img src="frame-14.svg" alt=""></div>
+      </div>
+    </section>
+    <div class="after-state" aria-hidden="true">
+      <img class="frame" src="frame-15.png" alt="">
+      <img class="selected-art" src="group-10.svg" alt="">
+    </div>
+    <button class="mood-option mood-random" type="button" aria-label="选择随便吃点" aria-pressed="false"></button>
+    <button class="mood-option mood-thinking" type="button" aria-label="选择正在纠结" aria-pressed="true"></button>
+    <button class="mood-option mood-good" type="button" aria-label="选择整点好的" aria-pressed="false"></button>
+    <div class="good-state" aria-hidden="true">
+      <div class="thinking-clear"><div class="thinking-card"><img class="original-eyes" src="thinking-eyes.svg" alt=""><span>正在<br>纠结</span></div></div>
+      <span class="good-card-clear"></span>
+      <img class="good-selected-shape" src="selected-shape.svg" alt="">
+      <div class="good-content"><img class="original-eyes" src="good-eyes.svg" alt=""><span>整点<br>好的</span></div>
+    </div>
+    <button class="choose-trigger" type="button" aria-label="帮我选"></button>
+    <section class="result-screen" aria-label="推荐结果" aria-hidden="true">
+      <img class="result-frame" src="frame32.svg" alt="随机推荐结果">
+      <button class="result-back" type="button" aria-label="返回选择页"></button>
+      <button class="retry-trigger" type="button" aria-label="重选并返回上一级"></button>
+      <button class="share-trigger" type="button" aria-label="分享"></button>
+      <div class="share-state" aria-hidden="true">
+        <div class="share-card"><img class="share-card-frame" src="frame32.svg" alt="当前食物分享卡"></div>
+        <button class="share-close" type="button" aria-label="关闭分享">×</button>
+        <div class="share-panel" aria-label="分享方式">
+          <div class="share-action share-friend"><span class="share-action-icon">●●</span><span>分享好友</span></div>
+          <div class="share-action share-save"><span class="share-action-icon">⇩</span><span>保存本地</span></div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>

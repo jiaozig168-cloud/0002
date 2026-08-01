@@ -1,0 +1,398 @@
+* { box-sizing: border-box; }
+    html, body { min-height: 100%; margin: 0; }
+    body {
+      display: grid;
+      place-items: center;
+      padding: 24px;
+      background: #e9e9ed;
+      font-family: system-ui, -apple-system, "Segoe UI", sans-serif;
+    }
+    .preview {
+      position: relative;
+      width: min(375px, 100%);
+      aspect-ratio: 375 / 812;
+      overflow: hidden;
+      container-type: inline-size;
+      background: #f5f5f7;
+      border-radius: 18px;
+      box-shadow: 0 18px 60px rgba(0, 0, 0, .18);
+    }
+    .preview > img { display: block; width: 100%; height: 100%; }
+    .thinking-selected-zoom {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      overflow: hidden;
+      clip-path: inset(72.8% 32.9% 10.75% 33.7%);
+      pointer-events: none;
+    }
+    .thinking-selected-zoom img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scale(1.11);
+      transform-origin: 50.1% 80.9%;
+    }
+    .side-option-shrink {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      overflow: hidden;
+      background: #fff;
+      pointer-events: none;
+    }
+    .side-option-shrink img {
+      display: block;
+      width: 100%;
+      height: 100%;
+      transform: scale(.94);
+    }
+    .side-option-shrink.left {
+      clip-path: inset(71.9% 65.9% 12.5% 6.4%);
+    }
+    .side-option-shrink.left img { transform-origin: 20.25% 79.15%; }
+    .side-option-shrink.right {
+      clip-path: inset(71.9% 6.1% 12.5% 67.8%);
+    }
+    .side-option-shrink.right img { transform-origin: 79.95% 79.15%; }
+    .preview.is-random .thinking-selected-zoom,
+    .preview.is-good .thinking-selected-zoom,
+    .preview.is-random .side-option-shrink,
+    .preview.is-good .side-option-shrink { visibility: hidden; }
+    .carousel {
+      position: absolute;
+      inset: 12.93% 0 auto;
+      height: 28.2%;
+      overflow: hidden;
+      background: #f5f5f7;
+      z-index: 2;
+    }
+    .carousel-row {
+      position: absolute;
+      left: 0;
+      display: flex;
+      width: max-content;
+      will-change: transform;
+    }
+    .carousel-row.top { top: 0; animation: slide-left 14s linear infinite; }
+    .carousel-row.bottom { top: 55.46%; animation: slide-right 14s linear infinite; }
+    .strip {
+      position: relative;
+      flex: 0 0 100cqw;
+      width: 100cqw;
+      height: 27.2cqw;
+      overflow: hidden;
+    }
+    .strip img {
+      position: absolute;
+      left: 0;
+      width: 100cqw;
+      height: 216.533cqw;
+      max-width: none;
+    }
+    .top .strip img { top: -28cqw; }
+    .bottom .strip img { top: -61.867cqw; }
+    @keyframes slide-left { to { transform: translateX(-50%); } }
+    @keyframes slide-right {
+      from { transform: translateX(-50%); }
+      to { transform: translateX(0); }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      .carousel-row { animation-play-state: paused !important; }
+    }
+    .after-state {
+      position: absolute;
+      z-index: 3;
+      inset: 46.675% 0 0;
+      overflow: hidden;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .22s ease;
+      pointer-events: none;
+    }
+    .after-state > .frame {
+      position: absolute;
+      left: 0;
+      top: -101.067cqw;
+      width: 100cqw;
+      height: 216.533cqw;
+      max-width: none;
+    }
+    .after-state > .selected-art {
+      position: absolute;
+      left: 6.4cqw;
+      top: 52.8cqw;
+      width: 30.133cqw;
+      height: auto;
+    }
+    .preview.is-random .after-state { visibility: visible; opacity: 1; }
+    .mood-option {
+      position: absolute;
+      z-index: 4;
+      top: 72.414%;
+      width: 25.067%;
+      height: 12.315%;
+      padding: 0;
+      border: 0;
+      border-radius: 15px;
+      background: transparent;
+      cursor: pointer;
+      transition: background-color .18s ease, box-shadow .18s ease, transform .18s ease;
+    }
+    .mood-random { left: 7.733%; }
+    .mood-thinking { left: 37.467%; }
+    .mood-good { left: 67.387%; }
+    .mood-option:focus-visible { outline: 3px solid #1677ff; outline-offset: 3px; }
+    .good-state {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      transition: opacity .22s ease;
+      pointer-events: none;
+    }
+    .preview.is-good .good-state { visibility: visible; opacity: 1; }
+    .thinking-clear {
+      position: absolute;
+      left: 35.2%;
+      top: 70.197%;
+      width: 30.933%;
+      height: 16.01%;
+      background: #fff;
+    }
+    .thinking-card {
+      position: absolute;
+      left: 7.328%;
+      top: 13.847%;
+      width: 81.034%;
+      height: 76.923%;
+      display: grid;
+      place-content: center;
+      gap: 2.1cqw;
+      border: .667cqw solid #dedede;
+      border-radius: 4cqw;
+      background: #fff;
+      color: #050505;
+      text-align: center;
+      font-family: inherit;
+      font-size: 4.267cqw;
+      font-weight: 500;
+      line-height: 1.25;
+    }
+    .thinking-card .original-eyes { width: 9.6cqw; height: 4.8cqw; }
+    .good-selected-shape {
+      position: absolute;
+      left: 64.533%;
+      top: 71.059%;
+      width: 30.133%;
+      height: 15.148%;
+      transform: translateY(-1.333cqw);
+    }
+    .good-content {
+      position: absolute;
+      left: 64.533%;
+      top: 71.059%;
+      width: 30.133%;
+      height: 15.148%;
+      transform: translateY(-1.333cqw);
+      display: grid;
+      place-content: center;
+      gap: 2.5cqw;
+      color: #050505;
+      text-align: center;
+      font-size: 4.267cqw;
+      line-height: 1.25;
+    }
+    .good-content .original-eyes { width: 8.533cqw; height: 4.533cqw; }
+    .good-card-clear {
+      position: absolute;
+      left: 66.933%;
+      top: 72.414%;
+      width: 25.067%;
+      height: 12.315%;
+      transform: translateY(-1.333cqw);
+      background: #fff;
+    }
+    .choose-trigger {
+      position: absolute;
+      z-index: 6;
+      left: 7.733%;
+      top: 89.409%;
+      width: 84.8%;
+      height: 6.897%;
+      padding: 0;
+      border: 0;
+      border-radius: 9px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .choose-trigger:focus-visible,
+    .result-back:focus-visible { outline: 3px solid #1677ff; outline-offset: 3px; }
+    .result-screen {
+      position: absolute;
+      z-index: 10;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      background: #f1f2f5;
+      transition: opacity .22s ease;
+      pointer-events: none;
+    }
+    .result-screen::before {
+      content: "";
+      position: absolute;
+      z-index: 1;
+      left: 0;
+      top: 0;
+      width: 100%;
+      height: 5.65%;
+      background: #f1f2f5;
+      pointer-events: none;
+    }
+    .result-frame {
+      position: absolute;
+      left: 0;
+      top: -2.956%;
+      display: block;
+      width: 100%;
+      height: 102.956%;
+    }
+    .preview.show-result .result-screen {
+      visibility: visible;
+      opacity: 1;
+      pointer-events: auto;
+    }
+    .result-back {
+      position: absolute;
+      left: 0;
+      top: 2.5%;
+      width: 16%;
+      height: 8%;
+      padding: 0;
+      border: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    .share-trigger {
+      position: absolute;
+      z-index: 2;
+      left: 32.8%;
+      top: 82.15%;
+      width: 63.7%;
+      height: 6.05%;
+      padding: 0;
+      border: 0;
+      border-radius: 16px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .retry-trigger {
+      position: absolute;
+      z-index: 2;
+      left: 4.8%;
+      top: 80.665%;
+      width: 27.467%;
+      height: 9.36%;
+      padding: 0;
+      border: 0;
+      border-radius: 18px;
+      background: transparent;
+      cursor: pointer;
+    }
+    .share-state {
+      position: absolute;
+      z-index: 3;
+      inset: 0;
+      visibility: hidden;
+      opacity: 0;
+      transform: translateY(100%);
+      transition: transform .32s ease, opacity .2s ease;
+      overflow: hidden;
+      background: rgba(0, 0, 0, .76);
+      pointer-events: none;
+    }
+    .result-screen.show-share .share-state {
+      visibility: visible;
+      opacity: 1;
+      transform: translateY(0);
+      pointer-events: auto;
+    }
+    .share-card {
+      position: absolute;
+      left: 11.733%;
+      top: 10.714%;
+      width: 76.533%;
+      height: 54.31%;
+      overflow: hidden;
+      border-radius: 7.5cqw;
+      background: #fff;
+    }
+    .share-card-frame {
+      display: block;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 47%;
+    }
+    .share-close {
+      position: absolute;
+      left: 46%;
+      top: 67.365%;
+      width: 12%;
+      aspect-ratio: 1;
+      padding: 0;
+      border: 0;
+      border-radius: 50%;
+      background: #fff;
+      color: #555;
+      font-size: 8cqw;
+      font-weight: 500;
+      line-height: 1;
+      cursor: pointer;
+    }
+    .share-panel {
+      position: absolute;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      height: 27.34%;
+      padding: 7.5cqw 5.6cqw 4cqw;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 3.2cqw;
+      background: #fff;
+    }
+    .share-panel::before {
+      content: "";
+      position: absolute;
+      top: 3.2cqw;
+      left: 45.6%;
+      width: 8.8%;
+      height: 1.1cqw;
+      border-radius: 999px;
+      background: #e5e5e5;
+    }
+    .share-action {
+      display: grid;
+      place-content: center;
+      gap: 4cqw;
+      border-radius: 4cqw;
+      background: #f5f5f7;
+      color: #050505;
+      text-align: center;
+      font-size: 5.333cqw;
+      font-weight: 600;
+    }
+    .share-action-icon {
+      display: grid;
+      place-items: center;
+      width: 14cqw;
+      height: 14cqw;
+      margin: auto;
+      border-radius: 4cqw;
+      font-size: 7cqw;
+      line-height: 1;
+    }
+    .share-friend .share-action-icon { background: #08c763; color: #fff; }
+    .share-save .share-action-icon { background: #fff; color: #050505; }
